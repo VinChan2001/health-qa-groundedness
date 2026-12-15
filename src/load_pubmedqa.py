@@ -6,7 +6,7 @@ Usage:
     python src/load_pubmedqa.py --limit 20 # quick check
 
 Writes:
-    data/pubmedqa_labeled.jsonl   one question per line (id, question, evidence, label, long_answer)
+    data/pubmedqa_labeled.jsonl   one question per line (id, question, evidence, label, long_answer, meshes)
     data/prompts_gold.jsonl       prompt with the question's own abstract
     data/prompts_none.jsonl       prompt with no evidence
 """
@@ -37,6 +37,7 @@ def to_record(row: dict) -> dict:
         "evidence": format_evidence(row["context"]),
         "label": row["final_decision"],  # yes / no / maybe
         "long_answer": row["long_answer"].strip(),
+        "meshes": list(row["context"].get("meshes") or []),
     }
 
 

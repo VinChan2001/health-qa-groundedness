@@ -1,3 +1,6 @@
 datasets>=2.19
 pandas>=2.0
 rank_bm25>=0.2
+numpy>=1.24
+transformers>=4.40
+torch>=2.2
