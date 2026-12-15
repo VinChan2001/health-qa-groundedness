@@ -23,7 +23,7 @@ When an LLM answers a medical research question, does it stick to the evidence i
 
 - [x] Repo and design
 - [x] Load PubMedQA; Gold and None prompts (`src/load_pubmedqa.py`)
-- [ ] Mismatched evidence
+- [x] Mismatched evidence via BM25 (`src/build_mismatched.py`)
 - [ ] Run harness
 - [ ] 100-question pilot
 - [ ] Full runs and results
@@ -35,6 +35,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python tests/test_load.py          # offline check, prints "ok"
 python src/load_pubmedqa.py        # downloads PubMedQA and writes data/*.jsonl
+python src/build_mismatched.py     # adds data/prompts_mismatched.jsonl
 ```
 
-Expected output: `Loaded 1000 questions.` followed by the yes / no / maybe counts.
+Expected output: `Loaded 1000 questions. Labels: {'yes': 552, 'no': 338, 'maybe': 110}`.
